@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Diet Plans{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">My Diet Plans</h1>
+</div>
+
+<div class="row">
+    {% for d in diets %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">{{ d.name }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Assigned Date:</strong> {{ d.date_assigned }}</p>
+                <p><strong>Trainer:</strong> {{ d.trainer.name|default:"Not Assigned" }}</p>
+                <hr>
+                <h6>Diet Plan:</h6>
+                <p style="white-space: pre-wrap;">{{ d.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">You do not have any diet plans assigned currently. Check with your admin or trainer.</div>
+    </div>
+    {% endfor %}
+</div>
+<a href="{% url 'member_dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

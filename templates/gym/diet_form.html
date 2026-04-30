@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block header %}{% if diet %}Edit{% else %}Assign{% endif %} Diet Plan{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h2 class="mb-20">{% if diet %}Edit{% else %}Assign{% endif %} Diet Plan</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Member</label>
+            <select name="member" required>
+                <option value="">Select Member</option>
+                {% for m in members %}
+                <option value="{{ m.id }}" {% if diet and diet.member.id == m.id %}selected{% endif %}>{{ m.user.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Trainer (Optional)</label>
+            <select name="trainer">
+                <option value="">None</option>
+                {% for t in trainers %}
+                <option value="{{ t.id }}" {% if diet and diet.trainer and diet.trainer.id == t.id %}selected{% endif %}>{{ t.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Plan Name</label>
+            <input type="text" name="name" value="{{ diet.name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Description / Diet Info</label>
+            <textarea name="description" rows="5" required>{{ diet.description }}</textarea>
+        </div>
+        <div class="flex-between" style="margin-top: 30px;">
+            <a href="{% url 'admin_diet_list' %}" class="btn" style="background: rgba(255,255,255,0.1); color: white;"><i class="fas fa-arrow-left"></i> Cancel</a>
+            <button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Save Plan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

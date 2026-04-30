@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Payment Receipt{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-4">
+            <div class="card-header bg-success text-white text-center">
+                <h3>Payment Receipt</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h2>Smart Gym</h2>
+                    <p>123 Fitness Street, Gym City</p>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p><strong>Receipt No:</strong> #REC-{{ payment.id|stringformat:"05d" }}</p>
+                        <p><strong>Date:</strong> {{ payment.date }}</p>
+                    </div>
+                    <div class="col-sm-6 text-end">
+                        <p><strong>Status:</strong> <span class="badge bg-success">{{ payment.status }}</span></p>
+                    </div>
+                </div>
+                <hr>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Member Name</th>
+                            <th>Description</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>{{ payment.member.user.get_full_name|default:payment.member.user.username }}</td>
+                            <td>Membership / Gym Fee</td>
+                            <td class="text-end">₹{{ payment.amount }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="2" class="text-end">Total:</th>
+                            <th class="text-end">₹{{ payment.amount }}</th>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="text-center mt-5">
+                    <p>Thank you for your payment!</p>
+                    <button class="btn btn-primary d-print-none" onclick="window.print()">Print Receipt</button>
+                    {% if user.is_admin or user.is_superuser %}
+                    <a href="{% url 'admin_payment_list' %}" class="btn btn-secondary d-print-none">Back to Payments</a>
+                    {% else %}
+                    <a href="{% url 'member_payments' %}" class="btn btn-secondary d-print-none">Back to My Payments</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -21,11 +21,18 @@
             <a href="{% url 'admin_attendance_list' %}"><i class="fas fa-calendar-check"></i> Attendance</a>
             <a href="{% url 'admin_trainer_list' %}"><i class="fas fa-user-tie"></i> Trainers</a>
             <a href="{% url 'admin_equipment_list' %}"><i class="fas fa-tools"></i> Equipment</a>
+            <a href="{% url 'admin_workout_list' %}"><i class="fas fa-dumbbell"></i> Workouts</a>
+            <a href="{% url 'admin_diet_list' %}"><i class="fas fa-apple-alt"></i> Diets</a>
+            <a href="{% url 'admin_notification_list' %}"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="{% url 'admin_reports' %}"><i class="fas fa-chart-line"></i> Reports</a>
         {% elif user.is_member %}
             <a href="{% url 'member_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
             <a href="{% url 'member_profile_update' %}"><i class="fas fa-user-edit"></i> My Profile</a>
             <a href="{% url 'member_payments' %}"><i class="fas fa-receipt"></i> My Payments</a>
             <a href="{% url 'member_attendance' %}"><i class="fas fa-calendar-alt"></i> My Attendance</a>
+            <a href="{% url 'member_workouts' %}"><i class="fas fa-dumbbell"></i> My Workouts</a>
+            <a href="{% url 'member_diets' %}"><i class="fas fa-apple-alt"></i> My Diets</a>
+            <a href="{% url 'member_notifications' %}"><i class="fas fa-bell"></i> Notifications</a>
         {% endif %}
         <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
     </div>

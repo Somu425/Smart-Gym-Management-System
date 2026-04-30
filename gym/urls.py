@@ -44,4 +44,28 @@ urlpatterns = [
     path('my-payments/<int:pk>/checkout/', views.member_checkout, name='member_checkout'),
     path('my-payments/<int:pk>/process/', views.member_process_payment, name='member_process_payment'),
     path('my-attendance/', views.member_attendance, name='member_attendance'),
+    
+    # New Admin Routes
+    path('workouts/', views.admin_workout_list, name='admin_workout_list'),
+    path('workouts/add/', views.admin_workout_create, name='admin_workout_create'),
+    path('workouts/<int:pk>/edit/', views.admin_workout_edit, name='admin_workout_edit'),
+    path('workouts/<int:pk>/delete/', views.admin_workout_delete, name='admin_workout_delete'),
+
+    path('diets/', views.admin_diet_list, name='admin_diet_list'),
+    path('diets/add/', views.admin_diet_create, name='admin_diet_create'),
+    path('diets/<int:pk>/edit/', views.admin_diet_edit, name='admin_diet_edit'),
+    path('diets/<int:pk>/delete/', views.admin_diet_delete, name='admin_diet_delete'),
+
+    path('notifications/', views.admin_notification_list, name='admin_notification_list'),
+    path('notifications/add/', views.admin_notification_create, name='admin_notification_create'),
+
+    path('reports/', views.admin_reports, name='admin_reports'),
+
+    # New Member Routes
+    path('my-workouts/', views.member_workouts, name='member_workouts'),
+    path('my-diets/', views.member_diets, name='member_diets'),
+    path('my-notifications/', views.member_notifications, name='member_notifications'),
+    
+    # Shared Route
+    path('payments/<int:pk>/receipt/', views.payment_receipt, name='payment_receipt'),
 ]

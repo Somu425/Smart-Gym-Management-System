@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block header %}Workout Plans{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Assigned Workout Plans</h2>
+    <a href="{% url 'admin_workout_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Assign New Workout</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Trainer</th>
+            <th>Plan Name</th>
+            <th>Description</th>
+            <th>Date Assigned</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for w in workouts %}
+        <tr>
+            <td>{{ w.member.user.username }}</td>
+            <td>{{ w.trainer.name|default:"-" }}</td>
+            <td>{{ w.name }}</td>
+            <td>{{ w.description|truncatechars:50 }}</td>
+            <td>{{ w.date_assigned }}</td>
+            <td>
+                <a href="{% url 'admin_workout_edit' w.pk %}" class="btn btn-warning btn-sm" style="padding: 5px 10px; font-size: 0.85rem;"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_workout_delete' w.pk %}" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 0.85rem;"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align: center; color: #94a3b8;">No workout plans assigned yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

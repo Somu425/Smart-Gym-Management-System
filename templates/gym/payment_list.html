@@ -37,6 +37,9 @@
             <td>
                 <a href="{% url 'admin_payment_edit' p.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
                 <a href="{% url 'admin_payment_delete' p.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                {% if p.status == 'Paid' %}
+                <a href="{% url 'payment_receipt' p.pk %}" class="btn btn-success btn-sm"><i class="fas fa-file-invoice"></i> Receipt</a>
+                {% endif %}
             </td>
         </tr>
         {% empty %}

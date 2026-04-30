@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Workout Plans{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">My Workout Plans</h1>
+</div>
+
+<div class="row">
+    {% for w in workouts %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ w.name }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Assigned Date:</strong> {{ w.date_assigned }}</p>
+                <p><strong>Trainer:</strong> {{ w.trainer.name|default:"Not Assigned" }}</p>
+                <hr>
+                <h6>Routine:</h6>
+                <p style="white-space: pre-wrap;">{{ w.description }}</p>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">You do not have any workout plans assigned currently. Check with your admin or trainer.</div>
+    </div>
+    {% endfor %}
+</div>
+<a href="{% url 'member_dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

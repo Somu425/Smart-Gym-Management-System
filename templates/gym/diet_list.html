@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block header %}Diet Plans{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Assigned Diet Plans</h2>
+    <a href="{% url 'admin_diet_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Assign New Diet</a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Trainer</th>
+            <th>Plan Name</th>
+            <th>Description</th>
+            <th>Date Assigned</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in diets %}
+        <tr>
+            <td>{{ d.member.user.username }}</td>
+            <td>{{ d.trainer.name|default:"-" }}</td>
+            <td>{{ d.name }}</td>
+            <td>{{ d.description|truncatechars:50 }}</td>
+            <td>{{ d.date_assigned }}</td>
+            <td>
+                <a href="{% url 'admin_diet_edit' d.pk %}" class="btn btn-warning btn-sm" style="padding: 5px 10px; font-size: 0.85rem;"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_diet_delete' d.pk %}" class="btn btn-danger btn-sm" style="padding: 5px 10px; font-size: 0.85rem;"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align: center; color: #94a3b8;">No diet plans assigned yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
