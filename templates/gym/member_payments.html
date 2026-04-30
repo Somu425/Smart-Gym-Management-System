@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block header %}My Payments{% endblock %}
+{% block content %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.date }}</td>
+            <td><strong style="color: #38bdf8;">₹{{ p.amount }}</strong></td>
+            <td>
+                <span class="{% if p.status == 'Paid' %}text-success{% else %}text-danger{% endif %}">{{ p.status }}</span>
+            </td>
+            <td>
+                {% if p.status == 'Pending' %}
+                    <a href="{% url 'member_checkout' p.pk %}" class="btn btn-primary btn-sm rounded-pill px-3">
+                        <i class="fas fa-credit-card me-1"></i> Pay Now
+                    </a>
+                {% else %}
+                    <span class="text-success"><i class="fas fa-check-circle"></i> Completed</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align: center; color: #94a3b8;">No payments found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

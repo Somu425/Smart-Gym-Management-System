@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block header %}Attendance Records{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Log History</h2>
+    <a href="{% url 'admin_attendance_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Attendance</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Date</th>
+            <th>Time In</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in records %}
+        <tr>
+            <td>{{ a.member.user.get_full_name|default:a.member.user.username }}</td>
+            <td>{{ a.date }}</td>
+            <td>{{ a.time_in }}</td>
+            <td>
+                <a href="{% url 'admin_attendance_edit' a.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_attendance_delete' a.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" style="text-align: center;">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

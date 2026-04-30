@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block header %}Membership Plans{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>All Plans</h2>
+    <a href="{% url 'plan_create' %}" class="btn btn-primary">Add New Plan</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Duration (Days)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in plans %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>₹{{ p.price }}</td>
+            <td>{{ p.duration_days }}</td>
+            <td>
+                <a href="{% url 'plan_edit' p.pk %}" class="btn btn-warning">Edit</a>
+                <a href="{% url 'plan_delete' p.pk %}" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

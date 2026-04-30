@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block header %}Confirm Delete{% endblock %}
+{% block content %}
+<div class="form-container">
+    <h3>Are you sure you want to delete "{{ obj }}"?</h3>
+    <form method="POST" style="margin-top: 20px;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="javascript:history.back()" class="btn btn-primary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block header %}Equipment{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Equipment Inventory</h2>
+    <a href="{% url 'admin_equipment_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Equipment</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Quantity</th>
+            <th>Condition</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in equipment %}
+        <tr>
+            <td>{{ e.name }}</td>
+            <td>{{ e.quantity }}</td>
+            <td>
+                <span class="{% if e.condition == 'New' or e.condition == 'Good' %}text-success{% elif e.condition == 'Needs Repair' %}text-warning{% else %}text-danger{% endif %}">{{ e.condition }}</span>
+            </td>
+            <td>
+                <a href="{% url 'admin_equipment_edit' e.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_equipment_delete' e.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align: center;">No equipment found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

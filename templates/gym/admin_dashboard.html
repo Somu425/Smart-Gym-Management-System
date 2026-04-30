@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block header %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="cards">
+    <div class="card">
+        <h3>Total Members</h3>
+        <p>{{ total_members }}</p>
+    </div>
+    <div class="card">
+        <h3>Active Memberships</h3>
+        <p>{{ active_members }}</p>
+    </div>
+    <div class="card">
+        <h3>Today's Registrations</h3>
+        <p>{{ today_registrations }}</p>
+    </div>
+    <div class="card">
+        <h3>Pending Payments</h3>
+        <p>{{ pending_payments }}</p>
+    </div>
+</div>
+{% endblock %}

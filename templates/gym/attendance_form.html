@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block header %}{% if record %}Edit{% else %}Add{% endif %} Attendance{% endblock %}
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Member</label>
+            <select name="member" required>
+                {% for m in members %}
+                <option value="{{ m.pk }}" {% if record and record.member.pk == m.pk %}selected{% endif %}>
+                    {{ m.user.get_full_name|default:m.user.username }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Date</label>
+            <input type="date" name="date" required value="{% if record %}{{ record.date|date:'Y-m-d' }}{% else %}{{ ''|date:'Y-m-d' }}{% endif %}">
+        </div>
+        <div class="form-group">
+            <label>Time In</label>
+            <input type="time" name="time_in" required value="{% if record %}{{ record.time_in|time:'H:i' }}{% endif %}">
+        </div>
+        <button type="submit" class="btn btn-primary">
+            {% if record %}Update{% else %}Save{% endif %} Attendance
+        </button>
+        <a href="{% url 'admin_attendance_list' %}" class="btn btn-warning" style="margin-top:10px; width:100%;">Cancel</a>
+    </form>
+</div>
+
+{% if not record %}
+<script>
+    // Auto-fill today's date and current time if adding new
+    document.querySelector('input[name="date"]').valueAsDate = new Date();
+    const now = new Date();
+    const timeString = now.toTimeString().substring(0,5);
+    document.querySelector('input[name="time_in"]').value = timeString;
+</script>
+{% endif %}
+{% endblock %}

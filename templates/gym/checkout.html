@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block header %}Secure Checkout{% endblock %}
+{% block content %}
+<style>
+    .checkout-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .order-summary {
+        flex: 1;
+        min-width: 300px;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 30px;
+        height: fit-content;
+    }
+
+    .payment-form {
+        flex: 2;
+        min-width: 350px;
+        max-width: 600px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .order-summary h3, .payment-form h3 {
+        margin-bottom: 25px;
+        color: #fff;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        padding-bottom: 15px;
+    }
+
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        color: #cbd5e1;
+    }
+
+    .summary-total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 2px dashed rgba(255,255,255,0.1);
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #38bdf8;
+    }
+
+    .form-group label {
+        color: #94a3b8;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .form-control-custom {
+        width: 100%;
+        background: rgba(0,0,0,0.3);
+        border: 1px solid rgba(255,255,255,0.2);
+        color: white;
+        padding: 12px 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        transition: border-color 0.3s;
+    }
+
+    .form-control-custom:focus {
+        outline: none;
+        border-color: #0ea5e9;
+    }
+
+    .card-icons {
+        font-size: 2rem;
+        color: #cbd5e1;
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="checkout-container">
+    
+    <!-- Order Summary -->
+    <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-item">
+            <span>Member:</span>
+            <span>{{ payment.member.user.get_full_name|default:payment.member.user.username }}</span>
+        </div>
+        <div class="summary-item">
+            <span>Plan:</span>
+            <span>{{ payment.member.plan.name|default:"General Gym Access" }}</span>
+        </div>
+        <div class="summary-item">
+            <span>Billing Date:</span>
+            <span>{{ payment.date }}</span>
+        </div>
+        
+        <div class="summary-total">
+            <span>Total Due:</span>
+            <span>₹{{ payment.amount }}</span>
+        </div>
+    </div>
+
+    <!-- Payment Form -->
+    <div class="payment-form">
+        <h3>Payment Details</h3>
+        
+        <div class="card-icons">
+            <i class="fab fa-cc-visa"></i>
+            <i class="fab fa-cc-mastercard"></i>
+            <i class="fab fa-cc-amex"></i>
+            <i class="fab fa-google-pay"></i>
+        </div>
+
+        <div class="alert alert-info" style="background: rgba(14, 165, 233, 0.1); border-color: #0ea5e9; color: #e0f2fe;">
+            <i class="fas fa-info-circle me-2"></i> This is a simulated checkout. You can enter dummy details.
+        </div>
+
+        <form action="{% url 'member_process_payment' payment.pk %}" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Name on Card</label>
+                <input type="text" class="form-control-custom" placeholder="John Doe" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Card Number</label>
+                <div style="position: relative;">
+                    <i class="far fa-credit-card" style="position: absolute; left: 15px; top: 15px; color: #94a3b8;"></i>
+                    <input type="text" class="form-control-custom" style="padding-left: 45px;" placeholder="0000 0000 0000 0000" pattern="\d*" maxlength="16" required>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 20px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Expiry (MM/YY)</label>
+                    <input type="text" class="form-control-custom" placeholder="12/26" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>CVV</label>
+                    <input type="password" class="form-control-custom" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-3" style="padding: 15px; font-size: 1.1rem; font-weight: bold;">
+                <i class="fas fa-lock me-2"></i> Pay ₹{{ payment.amount }} Securely
+            </button>
+            <div class="text-center mt-3">
+                <a href="{% url 'member_payments' %}" style="color: #94a3b8; text-decoration: none;">Cancel and return</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

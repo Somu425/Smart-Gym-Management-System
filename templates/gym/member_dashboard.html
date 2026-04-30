@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block header %}Member Dashboard{% endblock %}
+{% block content %}
+<div class="cards">
+    <div class="card">
+        <h3>Current Plan</h3>
+        <p>{{ member.plan.name|default:"No Plan Assigned" }}</p>
+    </div>
+    <div class="card">
+        <h3>Join Date</h3>
+        <p>{{ member.join_date }}</p>
+    </div>
+</div>
+
+<h3>Recent Payments</h3>
+<table class="mb-20">
+    <thead><tr><th>Date</th><th>Amount</th><th>Status</th></tr></thead>
+    <tbody>
+        {% for p in payments %}
+        <tr><td>{{ p.date }}</td><td>₹{{ p.amount }}</td><td>{{ p.status }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">No payments found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Recent Attendance</h3>
+<table>
+    <thead><tr><th>Date</th><th>Time In</th></tr></thead>
+    <tbody>
+        {% for a in attendance %}
+        <tr><td>{{ a.date }}</td><td>{{ a.time_in }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">No attendance records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

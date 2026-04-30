@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block header %}{% if equipment %}Edit{% else %}Add{% endif %} Equipment{% endblock %}
+{% block content %}
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" required value="{% if equipment %}{{ equipment.name }}{% endif %}">
+        </div>
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" name="quantity" min="1" required value="{% if equipment %}{{ equipment.quantity }}{% else %}1{% endif %}">
+        </div>
+        <div class="form-group">
+            <label>Condition</label>
+            <select name="condition" required>
+                <option value="New" {% if equipment and equipment.condition == 'New' %}selected{% endif %}>New</option>
+                <option value="Good" {% if equipment and equipment.condition == 'Good' %}selected{% endif %}{% if not equipment %}selected{% endif %}>Good</option>
+                <option value="Needs Repair" {% if equipment and equipment.condition == 'Needs Repair' %}selected{% endif %}>Needs Repair</option>
+                <option value="Out of Order" {% if equipment and equipment.condition == 'Out of Order' %}selected{% endif %}>Out of Order</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            {% if equipment %}Update{% else %}Save{% endif %} Equipment
+        </button>
+        <a href="{% url 'admin_equipment_list' %}" class="btn btn-warning" style="margin-top:10px; width:100%;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

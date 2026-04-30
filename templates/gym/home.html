@@ -1,0 +1,507 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My.Gym - Premium Fitness Experience</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 5%;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .nav-actions .btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-left: 10px;
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            background-image: url("{% static 'images/gym_background.png' %}");
+            background-position: center;
+            background-attachment: fixed;
+            background-size: cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        #home::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 60px;
+            max-width: 800px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #38bdf8 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Shared Section Styles */
+        section {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #ffffff;
+        }
+
+        .section-title span {
+            color: #0ea5e9;
+        }
+
+        /* About Section */
+        #about {
+            background-color: #0f172a;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Features Section */
+        #features {
+            background-color: #1e293b;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: #0ea5e9;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #cbd5e1;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background-color: #0f172a;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .pricing-card {
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: #38bdf8;
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.2);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .pricing-card .price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card .duration {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 40px;
+            color: #cbd5e1;
+        }
+
+        .pricing-card ul li {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 10px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #1e293b;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-info p i {
+            color: #0ea5e9;
+            font-size: 1.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #020617;
+            color: #64748b;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: white;
+            border: none;
+        }
+        .btn-primary-custom:hover { background: linear-gradient(135deg, #0369a1 0%, #075985 100%); color: white; }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        .btn-outline-custom:hover { background: rgba(255,255,255,0.1); border-color: white; color: white; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .nav-links { display: none; } /* Could add hamburger menu here later */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar-custom d-flex justify-content-between align-items-center">
+        <a class="navbar-brand" href="#home">
+            <i class="fas fa-dumbbell me-2" style="color: #0ea5e9;"></i> My.Gym
+        </a>
+        <div class="nav-links d-none d-lg-flex">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-actions d-flex align-items-center">
+            <div class="dropdown">
+                <button class="btn btn-outline-custom dropdown-toggle" type="button" id="loginDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    Login
+                </button>
+                <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end mt-2" aria-labelledby="loginDropdown" style="background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);">
+                    <li><a class="dropdown-item py-2" href="{% url 'member_login' %}"><i class="fas fa-user me-2 text-info"></i> Member Login</a></li>
+                    <li><a class="dropdown-item py-2" href="{% url 'admin_login' %}"><i class="fas fa-user-shield me-2 text-warning"></i> Admin Login</a></li>
+                </ul>
+            </div>
+            <a href="{% url 'register' %}" class="btn btn-primary-custom">Join Now</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Elevate Your Fitness</h1>
+            <p style="font-size: 1.2rem; color: #cbd5e1; margin-bottom: 40px;">Experience a state-of-the-art facility, expert training, and a community dedicated to your strength. Start your journey today.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{% url 'register' %}" class="btn btn-primary-custom btn-lg rounded-pill px-5">Get Started</a>
+                <a href="#about" class="btn btn-outline-custom btn-lg rounded-pill px-5">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-grid container">
+            <div class="about-img-container">
+                <img src="{% static 'images/about_gym.png' %}" alt="Modern Gym Interior" class="about-img">
+            </div>
+            <div class="about-text">
+                <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">About <span>My.Gym</span></h2>
+                <h3>More Than Just Weights.</h3>
+                <p>Founded on the belief that fitness should be an immersive and premium experience, My.Gym offers cutting-edge equipment, pristine facilities, and a supportive environment for athletes of all levels.</p>
+                <p>Whether you're looking to build muscle, improve cardiovascular health, or simply find a place to relieve stress, our massive 20,000 sq ft facility is your new sanctuary.</p>
+                <a href="{% url 'register' %}" class="btn btn-primary-custom rounded-pill mt-3 px-4">Join Our Community</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">Premium <span>Features</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h4>Elite Equipment</h4>
+                    <p>Train with the latest biomechanically advanced machines and a massive free-weight area.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>Expert Trainers</h4>
+                    <p>Our certified personal trainers are dedicated to helping you crush your specific goals.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-spa"></i>
+                    <h4>Recovery Zone</h4>
+                    <p>Accelerate your recovery with our luxury saunas, cold plunges, and massage therapy rooms.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h4>Group Classes</h4>
+                    <p>From high-intensity interval training to relaxing yoga, join classes that fit your rhythm.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <h2 class="section-title">Membership <span>Plans</span></h2>
+            <div class="pricing-grid">
+                {% for plan in plans %}
+                <div class="pricing-card">
+                    <h3>{{ plan.name }}</h3>
+                    <div class="price">₹{{ plan.price }}</div>
+                    <span class="duration">Valid for {{ plan.duration_days }} Days</span>
+                    <ul>
+                        <li><i class="fas fa-check text-success me-2"></i> 24/7 Access</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Free Weights Area</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Cardio Deck</li>
+                        <li><i class="fas fa-check text-success me-2"></i> Locker Room Access</li>
+                    </ul>
+                    <a href="{% url 'register' %}" class="btn btn-primary-custom rounded-pill w-100">Select Plan</a>
+                </div>
+                {% empty %}
+                <p class="text-center w-100" style="font-size: 1.2rem; color: #cbd5e1;">Pricing plans are currently being updated. Please check back soon or contact us directly.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In <span>Touch</span></h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>We'd love to hear from you</h3>
+                    <p>Have questions about memberships, personal training, or our facilities? Drop us a line.</p>
+                    <div class="mt-5">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Fitness Avenue, Iron District, NY 10001</p>
+                        <p><i class="fas fa-phone-alt"></i> +91 98765 43210</p>
+                        <p><i class="fas fa-envelope"></i> hello@mygym.com</p>
+                        <p><i class="fas fa-clock"></i> Open 24/7, 365 Days a Year</p>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Your Full Name" required>
+                        <input type="email" placeholder="Your Email Address" required>
+                        <input type="text" placeholder="Subject">
+                        <textarea rows="4" placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn btn-primary-custom rounded-pill w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 My.Gym Management System. Designed for Excellence.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15, 23, 42, 0.95)';
+                navbar.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.5)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.85)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

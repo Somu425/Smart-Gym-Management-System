@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block header %}Trainers{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Trainer Directory</h2>
+    <a href="{% url 'admin_trainer_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Trainer</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in trainers %}
+        <tr>
+            <td>{{ t.name }}</td>
+            <td>{{ t.specialty }}</td>
+            <td>+91 {{ t.phone|slice:"-10:" }}</td>
+            <td>
+                <a href="{% url 'admin_trainer_edit' t.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_trainer_delete' t.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" style="text-align: center;">No trainers found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

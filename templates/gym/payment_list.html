@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block header %}Payments{% endblock %}
+{% block content %}
+<div class="flex-between mb-20">
+    <h2>Transaction Log</h2>
+    <a href="{% url 'admin_payment_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Manual Payment</a>
+</div>
+<table>
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Quick Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in payments %}
+        <tr>
+            <td>{{ p.member.user.get_full_name|default:p.member.user.username }}</td>
+            <td>₹{{ p.amount }}</td>
+            <td>{{ p.date }}</td>
+            <td>
+                <span class="{% if p.status == 'Paid' %}text-success{% else %}text-danger{% endif %}">{{ p.status }}</span>
+            </td>
+            <td>
+                <form method="POST" action="{% url 'admin_payment_status' p.pk %}">
+                    {% csrf_token %}
+                    <select name="status" onchange="this.form.submit()" style="padding: 5px; border-radius: 5px; background: rgba(0,0,0,0.2); color: white; border: 1px solid rgba(255,255,255,0.2);">
+                        <option value="Pending" {% if p.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Paid" {% if p.status == 'Paid' %}selected{% endif %}>Paid</option>
+                    </select>
+                </form>
+            </td>
+            <td>
+                <a href="{% url 'admin_payment_edit' p.pk %}" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                <a href="{% url 'admin_payment_delete' p.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" style="text-align: center;">No payments found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
